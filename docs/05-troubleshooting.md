@@ -101,9 +101,16 @@ sudo powermetrics --samplers smc,cpu_power -n 1 -i 1000
 
 ## 5. 蓝牙异常
 
-- 当前方案使用**外接 USB 蓝牙适配器**，插上即可用；若不可用，换一个 USB 口（优先机身直插）并检查系统信息 → 蓝牙。
-- `IntelBTPatcher` 必须保持禁用（与 `BTLEAdvFixup` 互斥，同时启用会导致 Lilu panic）。
-- 内置 AX201 蓝牙未在本机验证；不要同时滥用多个蓝牙注入 kext。
+- 当前使用**内置 AX201 蓝牙**（USB `8087:0026`），不需要外接适配器。
+- 先确认驱动与固件：
+  ```bash
+  kextstat | grep -Ei "IntelBluetoothFirmware|BlueToolFixup|BTLEAdvFixup"
+  ioreg -p IOUSB -l -w0 | awk '/Bluetooth USB Host Controller/{f=1} f' | grep -E "idVendor|idProduct|FirmwareLoaded" | head -3
+  ```
+  应看到 `idVendor = 32903`（`0x8087`）、`idProduct = 38`（`0x0026`）、`"FirmwareLoaded" = Yes`；不是 `Yes` 就重启一次，仍不行检查三个 kext 是否全部启用。
+- `IntelBTPatcher` 必须保持禁用（与 `BTLEAdvFixup` 互斥，同时启用会导致 Lilu panic）；不要额外加载其它蓝牙注入 kext（如旧版 `BrcmPatchRAM` / `IntelBTPatcher`）。
+- 系统信息显示 `THIRD_PARTY_DONGLE`、`Vendor ID 0x004C` 是 `BlueToolFixup` 伪装显示，属于正常现象，不是检测到了外接蓝牙。
+- 配对异常：在 系统设置 → 蓝牙 里删除旧配对记录后重连；Wi-Fi 与蓝牙共用 AX201 射频，AWDL / 隔空投送活跃时偶发握手慢，稍等重试。
 
 ## 6. 触控板 / 键盘
 

@@ -62,6 +62,11 @@ check_kext "com.dhinakg.USBToolBox"         "USBToolBox"
 sep "10. 无线 / 蓝牙 / 音频 摘要"
 networksetup -listallhardwareports 2>/dev/null | grep -A2 -E "Hardware Port: (Wi-Fi|Bluetooth)" || true
 system_profiler SPBluetoothDataType 2>/dev/null | grep -E "Bluetooth Controller|Address|Chipset|Transport|State|Firmware" | head -8 || true
+# 蓝牙真实来源：内置 AX201 = USB 8087:0026；系统显示的 THIRD_PARTY_DONGLE / 0x004C 是 BlueToolFixup 伪装，不代表外接适配器
+echo "--- 蓝牙 USB 节点（应为 8087:0026, FirmwareLoaded=Yes）---"
+ioreg -p IOUSB -l -w0 2>/dev/null | awk '/Bluetooth USB Host Controller/{f=1} f{print; if(++n>=40) exit}' | grep -E '"(idVendor|idProduct|FirmwareLoaded|locationID)"' | head -4 || true
+echo "--- 蓝牙相关 kext ---"
+kextstat 2>/dev/null | grep -Eio "IntelBluetoothFirmware|BlueToolFixup|BTLEAdvFixup|IntelBTPatcher" | sort -u || echo "未检测到蓝牙 kext"
 system_profiler SPAudioDataType 2>/dev/null | grep -E "Default Output|Default Input|Output Source|Manufacturer" | head -8 || true
 
 sep "完成"

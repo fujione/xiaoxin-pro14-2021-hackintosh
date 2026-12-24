@@ -29,10 +29,13 @@
 
 ## 3. 蓝牙
 
-- **当前方案（已实测可用）**：使用外接 USB 蓝牙适配器，免驱。系统信息显示为 `THIRD_PARTY_DONGLE`，USB 传输。插上后系统设置即可搜索、配对。
-- **内置 AX201 蓝牙（未验证）**：配置中 `IntelBluetoothFirmware 2.5.4`、`BlueToolFixup 2.7.2` 已启用；但 `IntelBTPatcher` 保持禁用且文件未附。
+- **当前方案（已实测可用）**：使用**内置 Intel AX201 蓝牙**（内部 USB 枚举 `8087:0026`），不需要外接 USB 适配器。
+- 所需 kext（EFI 中均已启用）：`IntelBluetoothFirmware 2.5.4`、`BlueToolFixup 2.7.2`、`BTLEAdvFixup 0.9.14`；`IntelBTPatcher` 保持禁用且文件未附。
   - 原因：`BTLEAdvFixup` 与 `IntelBTPatcher` 会 hook 同一个函数，同时加载会导致 Lilu panic，`IntelBTPatcher` 的职责由 `BTLEAdvFixup` 接管。
-  - 如不使用外接蓝牙，可尝试仅保持 `IntelBluetoothFirmware + BlueToolFixup` 启用并重启测试；若仍不可用，可参考上游 `ForbiddenItlwm` 文档处理。
+- 验证方式：
+  - `ioreg -p IOUSB -l -w0 | grep -A25 "Bluetooth USB Host Controller" | grep -E "idVendor|idProduct|FirmwareLoaded"`：应看到 `idVendor = 32903`（`0x8087`）、`idProduct = 38`（`0x0026`）、`"FirmwareLoaded" = Yes`。
+  - `kextstat | grep -Ei "IntelBluetoothFirmware|BlueToolFixup|BTLEAdvFixup"`：三个 kext 均已加载。
+- 说明：系统信息 / 系统设置里显示 `Chipset: THIRD_PARTY_DONGLE`、`Transport: USB`、`Vendor ID: 0x004C (Apple)` 是 `BlueToolFixup` 伪装后的显示结果，**不代表外接 USB 蓝牙**；AX201 的蓝牙部分本身就挂在内部 USB 总线上，`Transport: USB` 是正常的。
 
 ## 4. 声卡
 

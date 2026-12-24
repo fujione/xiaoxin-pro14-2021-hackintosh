@@ -20,7 +20,7 @@
 | 内存 | 16GB（板载） | 不可扩展 |
 | 硬盘 | SK Hynix BC711 512GB NVMe（`1C5C:1639`） | 原生免驱 |
 | 无线网卡 | Intel Wi-Fi 6 AX201（CNVi，`8086:A0F0`） | ForbiddenItlwm + BTLEAdvFixup |
-| 蓝牙 | 当前使用 **外接 USB 蓝牙适配器** | 内置 AX201 蓝牙未启用 |
+| 蓝牙 | 内置 **Intel AX201 蓝牙**（USB `8087:0026`）已启用可用 | `IntelBluetoothFirmware` + `BlueToolFixup` + `BTLEAdvFixup` |
 | 声卡 | Realtek ALC287（HDA `8086:A0C8`） | VoodooHDA_BL |
 | 触控板 | I2C HID（`\_SB.PC00.I2C1.TPD0`，GPIO `INT34C5`） | VoodooI2C + VoodooI2CHID + `SSDT-TPD0` |
 | 内屏 | 2240×1400 eDP | 支持亮度调节（`SSDT-PNLF`） |
@@ -41,8 +41,8 @@
 | 键盘 | ✅ 可用 | VoodooPS2Controller |
 | 扬声器 / 耳机孔 / 麦克风 | ✅ 可用 | ALC287 via VoodooHDA_BL |
 | Wi-Fi | ✅ 可用 | ForbiddenItlwm 0.8.0 |
-| 蓝牙 | ⚠️ 外接 USB 蓝牙适配器 | 内置 AX201 蓝牙未启用（见 docs/04） |
-| AirDrop / 接力 | ⚠️ 已配置、未复测 | 依赖 `-btleadv` 与外接蓝牙 |
+| 蓝牙 | ✅ 可用 | 内置 AX201（USB `8087:0026`，`FirmwareLoaded=Yes`），无需外接适配器（见 docs/04） |
+| AirDrop / 接力 | ⚠️ 已配置、未复测 | 依赖 `-btleadv` 与内置蓝牙 / AWDL 补丁 |
 | USB 端口 | ✅ 已定制 | USBToolBox + `UTBMap.kext`（TXHC 2 口 + XHCI 6 口） |
 | 睡眠 / 唤醒 | ⚠️ 未验证 | 未调通前请勿合盖长期放置 |
 | 指纹 / Intel SST 数字麦 | ❌ 不支持 | 这是硬件/驱动层面限制 |
@@ -101,7 +101,7 @@
 3. **BIOS 设置**：按 [docs/02-bios.md](docs/02-bios.md) 关闭 Secure Boot 等（本机 DVMT 固定 60MB，无需改）。
 4. **从 U 盘启动安装**：OpenCanopy 菜单 → 安装 macOS → 首次进入桌面。
 5. **安装显卡驱动包**：按 [docs/04-post-install.md](docs/04-post-install.md) 安装上游 `WhateverXe-Graphics-0.4.6.pkg` 并重启。
-6. **收尾与迁移**：接入外接蓝牙/配置 HiDPI，将 EFI 迁到硬盘 ESP（备份并保留 `EFI/Microsoft`）。
+6. **收尾与迁移**：配置 HiDPI（可选），将 EFI 迁到硬盘 ESP（备份并保留 `EFI/Microsoft`）。
 7. **验证**：运行 `bash scripts/check-status.sh`，对照下方"状态"确认。
 
 ---
@@ -137,7 +137,7 @@
 ## 已知问题
 
 - **发热与 `MTLCompilerService` 高 CPU**：Tiger Lake 补丁核显驱动在 Tahoe 下可能出现 Metal 着色器反复编译，导致 `MTLCompilerService` 多实例持续占用、内核态 CPU 升高、机身发热、风扇高速；且黑苹果下 macOS 读不到真实 SMC 温度，不会主动热节流。缓解与排查见 **[docs/05-troubleshooting.md](docs/05-troubleshooting.md)**。
-- **蓝牙**：目前依赖外接 USB 蓝牙适配器；内置 AX201 蓝牙未启用，且 `BTLEAdvFixup` 与 `IntelBTPatcher` 互斥（详见 docs/04）。
+- **蓝牙**：使用内置 AX201 蓝牙（USB `8087:0026`），由 `IntelBluetoothFirmware 2.5.4` + `BlueToolFixup 2.7.2` + `BTLEAdvFixup 0.9.14` 驱动，无需外接适配器；`IntelBTPatcher` 必须保持禁用（与 `BTLEAdvFixup` 互斥）。系统信息里的 `THIRD_PARTY_DONGLE` / VID `0x004C` 是 BlueToolFixup 伪装显示，并非外接设备（详见 docs/04）。
 - **睡眠 / 唤醒**：尚未完整验证。
 - **升级 macOS 前**：ForbiddenItlwm 官方要求**先移除 `-btleadv` 等 AWDL 参数**再更新，避免增量更新失败；WhateverXe 与系统版本强相关，升级大版本前先看上游 Release Notes 并备份 EFI。
 

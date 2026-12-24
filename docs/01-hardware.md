@@ -14,7 +14,7 @@
 | 核显 | Intel Iris Xe Graphics 80EU（`8086:9A49`），动态显存报告 1536MB，Metal 2 |
 | 硬盘 | SK Hynix BC711 512GB NVMe（`1C5C:1639`），标准 NVMe 模式（非 VMD/RAID） |
 | 无线网卡 | Intel Wi-Fi 6 AX201（CNVi，`8086:A0F0`） |
-| 内置蓝牙 | Intel AX201 蓝牙（`8087:0026`）——**当前未启用**，日常使用外接 USB 蓝牙适配器 |
+| 内置蓝牙 | Intel AX201 蓝牙（`8087:0026`，蓝牙部分在内部 USB 总线上枚举）——**已启用并可用** |
 | 声卡 | Realtek ALC287（HDA 控制器 `8086:A0C8`） |
 | 触控板 | I2C HID：`\_SB.PC00.I2C1.TPD0`，GPIO 中断 `INT34C5` |
 | 内屏 | 2240×1400 eDP |
@@ -54,7 +54,7 @@
 | 触控板 | `VoodooI2C 2.9.1`、`VoodooI2CHID 1`、`VoodooInput 1.1.7` | 配合 `SSDT-TPD0.aml` |
 | 键盘 | `VoodooPS2Controller 2.3.7` | |
 | Wi-Fi | `ForbiddenItlwm 0.8.0`、`BTLEAdvFixup 0.9.14` | 替代 AirportItlwm；支持 AWDL / AirDrop |
-| 蓝牙 | 外接 USB 蓝牙适配器（免驱） | 系统显示为 `THIRD_PARTY_DONGLE`、USB 传输；内置 AX201 未启用 |
+| 蓝牙 | 内置 Intel AX201（USB `8087:0026`）：`IntelBluetoothFirmware 2.5.4` + `BlueToolFixup 2.7.2` + `BTLEAdvFixup 0.9.14` | 固件已加载（ioreg `FirmwareLoaded=Yes`），可正常配对；系统信息里的 `THIRD_PARTY_DONGLE` / VID `0x004C` 为 BlueToolFixup 伪装显示，**并非外接适配器** |
 | 音频 | `VoodooHDA_BL 3.7.1` | 扬声器 / 耳机 / 麦克风可用 |
 | USB | `USBToolBox 1.2.0` + `UTBMap 1.1` | 本机定制端口映射 |
 | 其他 | `ECEnabler 1.0.6`、`RestrictEvents 1.1.6`、`NVMeFix 1.1.3`、`BlueToolFixup 2.7.2`、`IntelBluetoothFirmware 2.5.4`、`BlockRTL8152 1.0.0` | `BlockRTL8152` 屏蔽 RTL8152 USB 网卡驱动匹配 |

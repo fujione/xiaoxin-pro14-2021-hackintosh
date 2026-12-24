@@ -24,8 +24,8 @@ A：用于保留内核符号与 panic 诊断信息，方便排错；对日常性
 **Q：可以升级到下一个 macOS 版本吗？**
 A：谨慎。WhateverXe 与 macOS 版本强绑定，ForbiddenItlwm/BTLEAdvFixup 也需要对应构建。升级前：备份 EFI、移除 `-btleadv` 相关参数；升级后若显卡/Wi-Fi 失效，通常要等上游适配或回退系统。本仓库仅验证 26.7.4（`25G429`）。
 
-**Q：为什么蓝牙要用外接 USB 适配器？内置 AX201 不能蓝牙吗？**
-A：内置 AX201 蓝牙属于 Intel CNVi 组合，在 macOS 26 上需要额外固件加载与 `BlueToolFixup` 配合，且本机 `BTLEAdvFixup` 与 `IntelBTPatcher` 互斥；当前稳定方案是外接 USB 蓝牙适配器。内置蓝牙未在本机验证通过。
+**Q：内置 AX201 蓝牙能用吗？需要外接 USB 适配器吗？**
+A：能用，不需要外接适配器。蓝牙走内置 AX201（内部 USB `8087:0026`），由 `IntelBluetoothFirmware 2.5.4` + `BlueToolFixup 2.7.2` + `BTLEAdvFixup 0.9.14` 驱动，固件已加载（`FirmwareLoaded=Yes`），键盘已验证可连接，AirPods / 小米耳机在已配对列表中。系统信息显示的 `THIRD_PARTY_DONGLE` / `Vendor ID 0x004C` 是 BlueToolFixup 的伪装显示，不是外接设备。注意 `IntelBTPatcher` 必须保持禁用（与 `BTLEAdvFixup` 互斥，同时启用会 Lilu panic）。
 
 **Q：指纹、摄像头、读卡器、雷电协议功能能用吗？**
 A：指纹不支持；内置摄像头、读卡器、雷电设备未在本机完整验证。Type-C 外接 DP 显示器已实测可用。

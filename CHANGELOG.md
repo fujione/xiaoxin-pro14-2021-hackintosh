@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1 · 2026-12-24
+
+- **修正蓝牙说明**：实际使用的是**内置 Intel AX201 蓝牙**（内部 USB 枚举 `8087:0026`，`FirmwareLoaded=Yes`），由 `IntelBluetoothFirmware 2.5.4` + `BlueToolFixup 2.7.2` + `BTLEAdvFixup 0.9.14` 驱动，无需外接适配器；此前文档把系统信息里 `THIRD_PARTY_DONGLE` / VID `0x004C` 误判为外接 USB 蓝牙（那是 `BlueToolFixup` 的伪装显示）
+- `scripts/check-status.sh`：新增「蓝牙 USB 节点（`8087:0026` / `FirmwareLoaded`）」与蓝牙 kext 输出
+- 同步更正 README、docs/01-hardware、docs/04-post-install、docs/05-troubleshooting、docs/06-faq
+
 ## v1.0.0 · 2026-12-24
 
 首个公开版本，整理自实机运行环境：
