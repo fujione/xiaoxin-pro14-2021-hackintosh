@@ -1,10 +1,11 @@
 #!/bin/bash
 # 联想小新 Pro 14 2021 黑苹果 · 一键体检脚本
 # 用法：bash scripts/check-status.sh    （输出会同时打印到屏幕；可重定向到 status.txt 提 Issue）
-# 说明：不采集序列号、Apple ID、Wi-Fi 名称等隐私信息。
+# 说明：不采集序列号、Apple ID、Wi-Fi 名称等隐私信息；MAC 地址在输出中已打码。
 
 set -u
 sep() { printf '\n===== %s =====\n' "$1"; }
+mask_mac() { sed -E 's/([0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5})/xx:xx:xx:xx:xx:xx/g; s/([0-9A-Fa-f]{2}(-[0-9A-Fa-f]{2}){5})/xx-xx-xx-xx-xx-xx/g'; }
 
 sep "0. 生成时间"
 date "+%Y-%m-%d %H:%M:%S %z"
@@ -60,8 +61,9 @@ check_kext "org.voodoo.driver.VoodooHDA"    "VoodooHDA (音频)"
 check_kext "com.dhinakg.USBToolBox"         "USBToolBox"
 
 sep "10. 无线 / 蓝牙 / 音频 摘要"
-networksetup -listallhardwareports 2>/dev/null | grep -A2 -E "Hardware Port: (Wi-Fi|Bluetooth)" || true
-system_profiler SPBluetoothDataType 2>/dev/null | grep -E "Bluetooth Controller|Address|Chipset|Transport|State|Firmware" | head -8 || true
+networksetup -listallhardwareports 2>/dev/null | grep -A2 -E "Hardware Port: (Wi-Fi|Bluetooth)" | mask_mac || true
+system_profiler SPBluetoothDataType 2>/dev/null | grep -E "Bluetooth Controller|Address|Chipset|Transport|State|Firmware" | head -8 | mask_mac || true
+echo "（注：Chipset 显示 THIRD_PARTY_DONGLE / VID 0x004C 是 BlueToolFixup 的伪装显示，不代表外接蓝牙；真实来源见下方 USB 节点 8087:0026）"
 # 蓝牙真实来源：内置 AX201 = USB 8087:0026；系统显示的 THIRD_PARTY_DONGLE / 0x004C 是 BlueToolFixup 伪装，不代表外接适配器
 echo "--- 蓝牙 USB 节点（应为 8087:0026, FirmwareLoaded=Yes）---"
 ioreg -p IOUSB -l -w0 2>/dev/null | awk '/Bluetooth USB Host Controller/{f=1} f{print; if(++n>=40) exit}' | grep -E '"(idVendor|idProduct|FirmwareLoaded|locationID)"' | head -4 || true

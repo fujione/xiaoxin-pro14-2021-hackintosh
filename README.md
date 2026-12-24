@@ -72,7 +72,7 @@
 │   ├── 04-post-install.md     # 驱动收尾 / 蓝牙 / 声卡 / HiDPI / 迁移硬盘引导
 │   ├── 05-troubleshooting.md  # 已知问题与排查（含发热专题）
 │   └── 06-faq.md              # 常见问题
-├── EFI/                       # 已脱敏的 OpenCore 引导文件（可直接使用）
+├── EFI/                       # 已脱敏的 OpenCore 引导文件（填入自己的 SMBIOS 后使用）
 │   ├── BOOT/BOOTx64.efi
 │   └── OC/
 │       ├── ACPI/              # SSDT-EC / SSDT-PLUG / SSDT-PNLF / SSDT-TPD0 ...

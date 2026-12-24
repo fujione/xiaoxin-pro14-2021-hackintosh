@@ -53,7 +53,7 @@
 | SMC / 电源 | `VirtualSMC 1.3.8`、`SMCProcessor 1.3.8`、`SMCBatteryManager 1.3.8`、`CPUFriend 1.3.0`、`CPUFriendDataProvider 1.0.1` | 无真实 SMC 温度/风扇读数 |
 | 触控板 | `VoodooI2C 2.9.1`、`VoodooI2CHID 1`、`VoodooInput 1.1.7` | 配合 `SSDT-TPD0.aml` |
 | 键盘 | `VoodooPS2Controller 2.3.7` | |
-| Wi-Fi | `ForbiddenItlwm 0.8.0`、`BTLEAdvFixup 0.9.14` | 替代 AirportItlwm；支持 AWDL / AirDrop |
+| Wi-Fi | `ForbiddenItlwm 0.8.0`、`BTLEAdvFixup 0.9.14` | 替代 AirportItlwm，提供 AWDL 相关能力（AirDrop / 接力未复测） |
 | 蓝牙 | 内置 Intel AX201（USB `8087:0026`）：`IntelBluetoothFirmware 2.5.4` + `BlueToolFixup 2.7.2` + `BTLEAdvFixup 0.9.14` | 固件已加载（ioreg `FirmwareLoaded=Yes`），可正常配对；系统信息里的 `THIRD_PARTY_DONGLE` / VID `0x004C` 为 BlueToolFixup 伪装显示，**并非外接适配器** |
 | 音频 | `VoodooHDA_BL 3.7.1` | 扬声器 / 耳机 / 麦克风可用 |
 | USB | `USBToolBox 1.2.0` + `UTBMap 1.1` | 本机定制端口映射 |

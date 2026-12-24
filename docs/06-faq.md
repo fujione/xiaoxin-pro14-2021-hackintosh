@@ -7,7 +7,7 @@ A：为了开源安全，SMBIOS 的 `Serial / MLB / UUID / ROM` 已清空。请�
 A：不能直接套用。`SSDT-EC/USBX/PLUG/TPD0` 与 `UTBMap.kext` 是按下本机 DSDT 与 USB 口生成的；其它机型即使 CPU 相同，ACPI 路径、I2C 触控板、USB 端口都不同，需要重新提取 DSDT 并定制。可以参考本仓库的思路和参数，但不要照抄二进制。
 
 **Q：为什么是 MacBookPro16,2？可以换成别的机型吗？**
-A：这是 10 代移动平台且接近 Tiger Lake 驱动要求的机型，本机实测稳定。换机型会改变电源管理与模块加载，不建议随意改。
+A：这是 10 代移动平台且接近 Tiger Lake 驱动要求的机型，本机实测可用。换机型会改变电源管理与模块加载，不建议随意改。
 
 **Q：为什么显卡用 WhateverXe，而不是 WhateverGreen / OCLP？**
 A：Tiger Lake (Xe-LP) 不在 Apple 原生驱动支持列表里，WhateverGreen 不覆盖该代核显；WhateverXe 是社区针对 Xe-LP 的适配方案（并在 macOS 26 上通过 `WhateverXe-Graphics` 安装包提供系统侧驱动）。它与 OCLP 的显卡 root 补丁不是一回事，**不要混装**，也不要同时加载 WhateverGreen。
