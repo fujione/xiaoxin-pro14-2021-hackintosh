@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# 本地状态输出
+status.txt
+*.local
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~

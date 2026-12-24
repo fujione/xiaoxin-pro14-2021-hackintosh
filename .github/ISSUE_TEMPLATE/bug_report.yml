@@ -1,0 +1,61 @@
+name: 问题反馈 / Bug Report
+description: 安装或使用中遇到的问题（请先运行 scripts/check-status.sh）
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请确认：
+        - 已阅读 README 与 docs/05-troubleshooting.md
+        - 已删除/替换输出中的**个人 SMBIOS 序列号、Apple ID、Wi-Fi 名称**
+  - type: input
+    id: hardware
+    attributes:
+      label: 机器型号 / BIOS 版本
+      placeholder: 例：小新 Pro 14 2021 (82GH) / FJCN65WW
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS 版本（sw_vers）
+      placeholder: 例：26.7.4 (25G429)
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: 引导位置
+      description: 从 U 盘引导还是已迁移到硬盘 ESP？
+      placeholder: U 盘 / 硬盘 ESP
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 问题现象与复现步骤
+      placeholder: 描述发生了什么、在什么操作后出现、是否每次都能复现
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: scripts/check-status.sh 输出
+      description: 在仓库目录运行 `bash scripts/check-status.sh > status.txt`，把内容贴在这里
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: 最近改过什么
+      description: 改动了哪些 kext / boot-args / DeviceProperties / BIOS 设置等
+  - type: dropdown
+    id: worked_before
+    attributes:
+      label: 之前是否正常过？
+      options:
+        - 首次安装就无法使用
+        - 之前正常，改动后出现问题
+        - 升级 macOS 后出现问题
+        - 不确定
