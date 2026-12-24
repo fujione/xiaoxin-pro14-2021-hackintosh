@@ -70,3 +70,7 @@
 | 文件 | 说明 |
 |---|---|
 | `hidpi-override-mi-monitor/DisplayVendorID-61a9/DisplayProductID-27a1` | 小米 4K 外接显示器的 HiDPI `scale-resolutions` 覆盖文件（可选） |
+
+## 许可范围说明
+
+本仓库 `LICENSE`（MIT）仅覆盖仓库内原创的**文档、脚本与配置文件**；`EFI/` 下打包或在本文档中引用的第三方 kext、EFI 二进制、主题资源与安装包，其版权与许可仍归各自上游作者所有（详见上表及各行说明）。
